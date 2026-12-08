@@ -197,3 +197,67 @@ summary = "Home page of the photon-mosaic docs for multiphoton calcium-imaging a
 path = "user-guide.md"
 title = "Usage"
 summary = "Install photon-mosaic with uv (Python 3.12 or 3.13) and its extras (widgets, suite2p, deconvolution); it is a Python API used from scripts and notebooks."
+
+[[source]]
+name = "datashuttle"
+title = "datashuttle"
+repo = "neuroinformatics-unit/datashuttle"
+ref = "v0.9.3"
+root = "docs/source"
+
+[[source.page]]
+path = "index.md"
+title = "datashuttle"
+summary = "Overview of datashuttle, which automates the creation, validation and transfer of NeuroBlueprint neuroscience project folders between acquisition, storage and analysis machines, from a graphical interface or a Python API."
+
+[[source.page]]
+path = "pages/get_started/install.md"
+title = "Install"
+summary = "Install datashuttle with conda or pip and check it works: conda install -c conda-forge datashuttle, pip install datashuttle, installing Rclone separately, a developer install, and datashuttle launch."
+
+[[source.page]]
+path = "pages/get_started/getting-started.md"
+title = "Walkthrough datashuttle"
+summary = "Follow a start-to-finish datashuttle tutorial, in the graphical interface or the Python API: make a project with make_config_file, create_folders with @DATE@, upload_entire_project to central storage, then download_custom a subset."
+
+[[source.page]]
+path = "pages/user_guides/set-up-a-project.md"
+title = "Set up a project"
+summary = "Set up a datashuttle project, local-only or for transfer: make_config_file, the local and central paths, the connection method (local_filesystem, ssh, gdrive, aws), setup_ssh_connection, and encrypting Rclone credentials."
+
+[[source.page]]
+path = "pages/user_guides/create-folders.md"
+title = "Create folders"
+summary = "Create NeuroBlueprint subject, session and datatype folders with create_folders: rawdata and derivatives, bypass_validation, suggestions for the next sub- or ses- number, and the @DATE@, @TIME@, @DATETIME@ and @TO@ tags."
+
+[[source.page]]
+path = "pages/user_guides/transfer-data.md"
+title = "Transfer data"
+summary = "Upload and download project data between local and central storage: upload_entire_project, upload_rawdata, upload_custom, download_custom, keywords such as all_sub, the @*@ wildcard, overwriting existing files, and a dry run."
+
+[[source.page]]
+path = "pages/user_guides/validate.md"
+title = "Project validation"
+summary = "Check a project against the NeuroBlueprint specification with validate_project: display_mode (error, warn, print), strict_mode, include_central to check central storage too, and allow_letters_in_sub_ses_values."
+
+[[source]]
+name = "neuroblueprint"
+title = "NeuroBlueprint"
+repo = "neuroinformatics-unit/NeuroBlueprint"
+ref = "v0.5.0"
+root = "docs/source"
+
+[[source.page]]
+path = "index.md"
+title = "NeuroBlueprint"
+summary = "Overview of NeuroBlueprint, a folder structure specification for systems neuroscience projects based on BIDS, developed at SWC by the NIU, with datashuttle as the tool that creates compliant folders."
+
+[[source.page]]
+path = "specification.md"
+title = "The specification"
+summary = "Look up the NeuroBlueprint folder rules: rawdata and derivatives, how to name subject (sub-) and session (ses-) folders with key-value pairs, datatype folders (ephys, behav, funcimg, anat) and narrow datatypes, ISO 8601 date, time and datetime keys, and file naming."
+
+[[source.page]]
+path = "metadata.md"
+title = "Metadata"
+summary = "Add scientific metadata to a NeuroBlueprint project with metadata.yaml files: the project, sub, ses and datatype sections, inheritance across folder levels, _metadata sidecar files, and suggested keys such as Species and SamplingFrequency."

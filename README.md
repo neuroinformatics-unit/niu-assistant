@@ -4,8 +4,10 @@ Answers how-to questions from the public docs of the Neuroinformatics Unit
 and the tools it maintains: the NIU how-to guides (the SWC HPC cluster, SSH,
 SLURM, SLEAP on the cluster, ceph, cookiecutter, licensing, data sharing, GIN,
 electrophysiology), [movement](https://github.com/neuroinformatics-unit/movement),
-[BrainGlobe](https://brainglobe.info) and
-[photon-mosaic](https://github.com/photon-mosaic/photon-mosaic).
+[BrainGlobe](https://brainglobe.info),
+[photon-mosaic](https://github.com/photon-mosaic/photon-mosaic),
+[datashuttle](https://github.com/neuroinformatics-unit/datashuttle) and
+[NeuroBlueprint](https://github.com/neuroinformatics-unit/NeuroBlueprint).
 
 Nothing is copied. [`niu_assistant/index.toml`](niu_assistant/index.toml)
 lists each page with a one-line summary and pins its source repository to a
