@@ -63,7 +63,9 @@ uv run niu-assistant-eval --model claude-sonnet-5-5 --effort medium
 ```
 
 asks each question twice through Claude Code with this checkout as the
-plugin and scores the answers. The scores go to `evals/results/scores.csv`,
+plugin and scores the answers. An answer passes only if it read the
+question's page and contains its facts, so an answer from the model's own
+memory does not count. The scores go to `evals/results/scores.csv`,
 one row per question per run, with the model ID that answered and the Claude
 Code version. The answers go to
 `evals/results/<model>-<effort>/<time>/results.json` on your machine, for

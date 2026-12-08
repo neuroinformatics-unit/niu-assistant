@@ -1,8 +1,10 @@
 """niu-assistant-eval: ask the test questions through Claude Code with this
 checkout as the plugin, score the answers, and save the run per model.
 
-Each question in evals/questions.json lists the facts a good answer must
-contain (any one of each group of alternatives). Every question is asked
+Each question in evals/questions.json names the page that answers it and
+lists the facts a good answer must contain (any one of each group of
+alternatives). An answer passes only if read_doc opened that page and every
+fact is there, so a model answering from memory fails. Every question is asked
 REPEATS times, since answers vary between runs; it passes only if every
 repeat does. The scores go to evals/results/scores.csv, one row per
 question per run, with the model ID that answered and the Claude Code
@@ -44,14 +46,18 @@ def load(path: Path = QUESTIONS) -> list[dict]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def score(question: dict, answer: str) -> list[str]:
-    """The facts the answer is missing; empty when it passes."""
+def score(question: dict, answer: str, pages: list[str]) -> list[str]:
+    """The facts the answer is missing, and its page if read_doc never
+    opened it; empty when it passes."""
     low = answer.lower()
-    return [
+    missing = [
         alternatives[0]
         for alternatives in question["facts"]
         if not any(a.lower() in low for a in alternatives)
     ]
+    if question["page"] not in pages:
+        missing.append(question["page"])
+    return missing
 
 
 def ask(question: str, model: str, effort: str) -> tuple[str, list[str], str]:
@@ -119,7 +125,7 @@ def run(questions: list[dict], model: str, effort: str, repeats: int):
                 {
                     "answer": answer,
                     "pages": pages,
-                    "missing": score(question, answer),
+                    "missing": score(question, answer, pages),
                 }
             )
         passes = sum(not t["missing"] for t in tries)
