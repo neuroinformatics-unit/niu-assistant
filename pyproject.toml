@@ -131,3 +131,12 @@ commands =
 [tool.codespell]
 skip = '.git'
 check-hidden = true
+
+# Rebuild the server that uvx launches when the package files change, not
+# only when pyproject.toml does.
+[tool.uv]
+cache-keys = [
+  { file = "pyproject.toml" },
+  { file = "niu_assistant/**/*.py" },
+  { file = "niu_assistant/**/*.toml" },
+]
