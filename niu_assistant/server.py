@@ -15,7 +15,10 @@ INSTRUCTIONS = (
     "and NeuroBlueprint. Use "
     "find_docs to see which pages fit a question, read_doc to read one, and "
     "give the page's link with the answer. If no page covers the question, "
-    "say so rather than guessing."
+    "say so rather than guessing. Use these docs even when a question "
+    "doesn't name SWC, such as a general SLURM, GPU, SSH, ceph or "
+    "Jupyter-on-a-cluster question: the SWC setup differs from the generic "
+    "answer."
 )
 FIND_DOCS = (
     "List the pages that match a question, best match first: id, source, "

@@ -1,6 +1,6 @@
 ---
 name: niu-docs
-description: Answer how-to questions from the public docs of the Neuroinformatics Unit and the tools it maintains. Use when someone asks how to log in to or run jobs on the SWC HPC cluster (SSH, SLURM, GPUs, VS Code, port forwarding, SLEAP on the cluster), mount ceph on Ubuntu, keep a cookiecutter project up to date, choose a software licence, share data or use GIN, organise a project's data folders with NeuroBlueprint, get started with extracellular electrophysiology, or install and use movement, BrainGlobe (atlases, brainreg, cellfinder, brainrender), photon-mosaic or datashuttle (create, validate and transfer project folders).
+description: Answer how-to questions from the public docs of the Neuroinformatics Unit and the tools it maintains. Use when someone asks how to log in to or run jobs on the SWC HPC cluster (SSH, SLURM, GPUs, VS Code, port forwarding, SLEAP on the cluster), mount ceph on Ubuntu, keep a cookiecutter project up to date, choose a software licence, share data or use GIN, organise a project's data folders with NeuroBlueprint, get started with extracellular electrophysiology, or install and use movement, BrainGlobe (atlases, brainreg, cellfinder, brainrender), photon-mosaic or datashuttle (create, validate and transfer project folders). Use it even when the question doesn't name SWC, such as a general SLURM, GPU, SSH, ceph or Jupyter-on-a-cluster question: the SWC setup differs from the generic answer.
 allowed-tools: mcp__plugin_niu-assistant_niu__find_docs, mcp__plugin_niu-assistant_niu__read_doc
 ---
 
