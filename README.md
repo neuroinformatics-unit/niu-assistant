@@ -1,18 +1,29 @@
 # niu-assistant
 
-Ask Claude how to use the SWC cluster and storage and the Neuroinformatics
-Unit's tools, and get an answer taken from their public docs, with a link to
-the page it came from.
+[![Install in Claude Code](https://img.shields.io/badge/Install_in-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white)](#install)
+[![Use with other MCP clients](https://img.shields.io/badge/Use_with-other_MCP_clients-4178F3?style=for-the-badge)](#other-mcp-clients)
+
+**A portal to documentation for systems neuroscience data analysis, inside
+Claude Code.** It brings curated pages into your Claude session when a
+question needs them: how to use the cluster well, how to organise your data,
+and how to use the tools of the Neuroinformatics Unit (NIU). For now it
+focuses on what people at the SWC need.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-works-dark.png">
+  <img src="docs/images/how-it-works-light.png" alt="You ask a question in Claude Code; niu-assistant finds the matching page in curated docs; Claude answers from that page and gives its link." width="820">
+</picture>
 
 ## For users
 
 ### What it helps with
 
-The answers are spread over several documentation sites, and a general AI
-assistant tends to give a generic answer that may not fit the SWC setup (the
-cluster's partitions, the bastion, the ceph paths). This assistant looks your
-question up in the docs first, answers from the page, and links it. If no
-page covers the question, it says so instead of guessing.
+- **Without it**, the answers are spread over several documentation sites,
+  and Claude answers from general knowledge: a generic answer that may not
+  fit the SWC setup (the cluster's partitions, the bastion, the ceph paths).
+- **With it**, Claude finds the curated page first, answers from it and
+  gives you the link. If no page covers the question, it says so instead of
+  guessing.
 
 Questions it can answer, for example:
 
@@ -27,8 +38,12 @@ Questions it can answer, for example:
 
 ### What it covers
 
-The NIU how-to guides (the SWC HPC cluster, SSH, SLURM, SLEAP on the cluster,
-ceph, cookiecutter, licensing, data sharing, GIN, electrophysiology),
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/coverage-dark.png">
+  <img src="docs/images/coverage-light.png" alt="Organise: NeuroBlueprint, datashuttle, project templates. Compute: the SWC cluster (SSH, SLURM, GPUs), Jupyter and VS Code on a node, ceph storage, SLEAP on the cluster. Analyse: movement, BrainGlobe, photon-mosaic, electrophysiology. Share: licences, data sharing, GIN." width="820">
+</picture>
+
+The pages come from the public docs of the NIU how-to guides,
 [movement](https://github.com/neuroinformatics-unit/movement),
 [BrainGlobe](https://brainglobe.info),
 [photon-mosaic](https://github.com/photon-mosaic/photon-mosaic),
@@ -113,4 +128,5 @@ If the page answers a question worth tracking, add that question to
 descriptions that say what the assistant covers, or questions about it will
 not reach the tools: the skill's `description` in `skills/niu-docs/SKILL.md`,
 `INSTRUCTIONS` in `niu_assistant/server.py`, the `description` in
-`.claude-plugin/plugin.json`, and "What it covers" in this README.
+`.claude-plugin/plugin.json`, and "What it covers" in this README with its
+picture, `docs/images/coverage-light.png` and `coverage-dark.png`.
