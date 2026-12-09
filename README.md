@@ -52,17 +52,62 @@ The pages come from the public docs of the NIU how-to guides,
 
 ### Install
 
-You need [Claude Code](https://claude.com/claude-code) and
-[uv](https://docs.astral.sh/uv/): the plugin starts its server with `uvx`,
-so it must be on your path. Then run:
+1. **Claude Code**, in a terminal or as the VS Code extension. See the
+   [setup guide](https://code.claude.com/docs/en/setup); in short:
 
-```bash
-claude plugin marketplace add neuroinformatics-unit/niu-assistant
-claude plugin install niu-assistant@niu
-```
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash   # macOS, Linux
+   ```
 
-and ask your question in Claude Code as usual. To use it from another AI
-app that supports MCP, see [Other MCP clients](#other-mcp-clients).
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex   # Windows PowerShell
+   ```
+
+2. **[uv](https://docs.astral.sh/uv/)**: the plugin starts its server with
+   `uvx`, so it must be on your path.
+
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh   # macOS, Linux
+   ```
+
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"   # Windows
+   ```
+
+   If `claude` or `uvx` is not found afterwards, open a new terminal or
+   restart VS Code.
+
+3. **The plugin.** In a terminal:
+
+   ```bash
+   claude plugin marketplace add neuroinformatics-unit/niu-assistant
+   claude plugin install niu-assistant@niu
+   ```
+
+   On Windows with only the VS Code extension, `claude` is not on your path.
+   Run the copy the extension ships instead, in PowerShell:
+
+   ```powershell
+   $claude = (Resolve-Path "$env:USERPROFILE\.vscode\extensions\anthropic.claude-code-*\resources\native-binary\claude.exe" | Select-Object -Last 1).Path
+   & $claude plugin marketplace add neuroinformatics-unit/niu-assistant
+   & $claude plugin install niu-assistant@niu
+   ```
+
+   You can also do it from inside a session: `/plugin marketplace add
+   neuroinformatics-unit/niu-assistant` then `/plugin install
+   niu-assistant@niu` in the terminal, or `/plugins` in VS Code, which opens
+   a panel to add the marketplace and install the plugin.
+
+### Use it
+
+- **In a terminal:** start `claude` and ask your question. In a session that
+  was already open, run `/reload-plugins` first.
+- **In VS Code:** open the Claude Code panel and ask in its chat. The
+  extension shares plugins with the terminal, so there is nothing else to
+  set up.
+
+To use it from another AI app that supports MCP, see
+[Other MCP clients](#other-mcp-clients).
 
 ## For developers
 
