@@ -3,11 +3,7 @@
 [![Install in Claude Code](https://img.shields.io/badge/Install_in-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white)](#install)
 [![Use with other MCP clients](https://img.shields.io/badge/Use_with-other_MCP_clients-4178F3?style=for-the-badge)](#other-mcp-clients)
 
-**A portal to documentation for systems neuroscience data analysis, inside
-Claude Code.** It brings curated pages into your Claude session when a
-question needs them: how to use the cluster well, how to organise your data,
-and how to use the tools of the Neuroinformatics Unit (NIU). For now it
-focuses on what people at the SWC need.
+**A plugin that directs Claude to public Neuroinformatics Unit (NIU) documentation.** It allows Claude to retrieve the relevant information from the documentation when needed. Examples of information retrieved include good practices regarding how to use the cluster, how to organise your data, and recommended NIU packages for different types of analysis. 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/how-it-works-dark.png">
@@ -16,14 +12,10 @@ focuses on what people at the SWC need.
 
 ## For users
 
-### What it helps with
+### How can this plugin be useful?
 
-- **Without it**, the answers are spread over several documentation sites,
-  and Claude answers from general knowledge: a generic answer that may not
-  fit the SWC setup (the cluster's partitions, the bastion, the ceph paths).
-- **With it**, Claude finds the curated page first, answers from it and
-  gives you the link. If no page covers the question, it says so instead of
-  guessing.
+- **Without it**, Claude answers from general knowledge, so the answer may not fit the specific SWC setup (e.g. the cluster's partitions, the bastion, the ceph paths).
+- **With it**, we can direct Claude to find the information in the documentation first, then answer from it and give you the reference. If the documentation does not cover the question, it says so instead of guessing.
 
 Questions it can answer, for example:
 
@@ -43,7 +35,7 @@ Questions it can answer, for example:
   <img src="docs/images/coverage-light.png" alt="Organise: NeuroBlueprint, datashuttle, project templates. Compute: the SWC cluster (SSH, SLURM, GPUs), Jupyter and VS Code on a node, ceph storage, SLEAP on the cluster. Analyse: movement, BrainGlobe, photon-mosaic, electrophysiology. Share: licences, data sharing, GIN." width="820">
 </picture>
 
-The pages come from the public docs of the NIU how-to guides,
+Currently, the documentation provided to Claude comes from the public docs of the NIU how-to guides,
 [movement](https://github.com/neuroinformatics-unit/movement),
 [BrainGlobe](https://brainglobe.info),
 [photon-mosaic](https://github.com/photon-mosaic/photon-mosaic),
@@ -106,19 +98,14 @@ The pages come from the public docs of the NIU how-to guides,
   extension shares plugins with the terminal, so there is nothing else to
   set up.
 
-To use it from another AI app that supports MCP, see
-[Other MCP clients](#other-mcp-clients).
 
 ## For developers
 
 ### How it works
 
-Nothing is copied. [`niu_assistant/index.toml`](niu_assistant/index.toml)
-lists each page with a one-line summary and pins its source repository to a
-release tag or commit; pages are read from GitHub at that pin when a
-question needs them. Moving a pin is a deliberate commit, followed by a
-benchmark run. The plugin is a skill plus two tools: `find_docs` (pages
-matching a question, with links) and `read_doc` (one page in full).
+The provided plugin is a convenience wrapper that adds a skill and prompting around two tools: `find_docs` (retrieves which sources match a question, with links) and `read_doc` (reads one page in full). 
+
+These tools refer to a list of documentation sources held in [`niu_assistant/index.toml`](niu_assistant/index.toml). This file lists each documentation resource with a one-line summary and pins its source repository to a release tag or commit. Documentation pages are read from GitHub at the specified pin when a question needs them. Updating the pin of a documentation reference should be a deliberate commit, followed by an evaluation run. 
 
 ### Other MCP clients
 
@@ -163,7 +150,7 @@ those that pass on some repeats only, and a change of model ID. Pass a full
 model ID rather than an alias such as `sonnet`: an alias moves to each new
 release, and the benchmark would change model without anyone deciding it.
 
-### Adding a page
+### Adding a documentation source
 
 Add a `[[source.page]]` entry under its source in `index.toml`, with a
 summary written after reading the page at the pinned version. For a new
