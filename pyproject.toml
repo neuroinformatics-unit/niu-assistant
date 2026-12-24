@@ -6,9 +6,9 @@ readme = "README.md"
 requires-python = ">=3.11.0"
 dynamic = ["version"]
 
-dependencies = [
-    "mcp>=2.3.0",
-]
+# No runtime dependency: the stdio server speaks JSON-RPC with the
+# standard library, so the plugin starts without installing anything.
+dependencies = []
 
 license = "BSD-3-Clause"
 
@@ -132,7 +132,7 @@ commands =
 skip = '.git'
 check-hidden = true
 
-# Rebuild the server that uvx launches when the package files change, not
+# Rebuild the wheel that `uvx --from` builds for other clients when the package files change, not
 # only when pyproject.toml does.
 [tool.uv]
 cache-keys = [

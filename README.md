@@ -60,7 +60,7 @@ Currently, the documentation provided to Claude comes from the public docs of th
    ```
 
 2. **[uv](https://docs.astral.sh/uv/)**: the plugin starts its server with
-   `uvx`, so it must be on your path.
+   `uv run`, so it must be on your path.
 
    ```bash
    curl -LsSf https://astral.sh/uv/install.sh | sh   # macOS, Linux
@@ -70,7 +70,7 @@ Currently, the documentation provided to Claude comes from the public docs of th
    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"   # Windows
    ```
 
-   If `claude` or `uvx` is not found afterwards, open a new terminal or
+   If `claude` or `uv` is not found afterwards, open a new terminal or
    restart VS Code.
 
 ### Install
@@ -102,6 +102,15 @@ claude plugin install niu-assistant@niu
 In a session that was already open when you installed or updated the
 plugin, run `/reload-plugins` first.
 
+### If the tools don't appear
+
+The server needs no install, so it should start at once, unless `uv` has to
+download a Python 3.11 or newer interpreter first. If Claude answers
+without the docs anyway, run `/mcp` and choose **Reconnect** for `niu`: a
+client that gave up on an earlier, slower version waits before trying
+again. Setting `MCP_TIMEOUT` to a higher number of milliseconds before
+starting Claude Code gives a slow machine more room.
+
 ### Usage
 
 Once installed, the plugin is ready to use in both the Claude Code terminal
@@ -123,6 +132,8 @@ your question.
 ### How it works
 
 The provided plugin is a convenience wrapper that adds a skill and prompting around two tools: `find_docs` (retrieves which pages match a question, with links) and `read_doc` (reads one page in full). A page is one markdown file of the documentation.
+
+The server speaks the MCP stdio protocol (JSON-RPC over standard input and output) with the standard library, so it has no dependency to install. `.mcp.json` runs it straight from the plugin folder, which keeps the start well inside the time a client waits for it.
 
 These tools refer to a list of documentation sources held in [`niu_assistant/index.toml`](niu_assistant/index.toml). This file lists each documentation resource with a one-line summary and pins its source repository to a release tag or commit. Documentation pages are read from GitHub at the specified pin when a question needs them. Updating the pin of a documentation reference should be a deliberate commit, followed by an evaluation run.
 
@@ -153,6 +164,20 @@ To use them from another MCP client, add this to its MCP configuration
 
 `niu-docs` is only a local name and can be any key; the client starts the
 `niu-assistant` command with `uvx` and calls the two tools through it.
+`uvx` builds the package the first time, so a client of its own should
+allow for that; a checkout can be started without any build, the way
+`.mcp.json` does it:
+
+```json
+{
+  "mcpServers": {
+    "niu-docs": {
+      "command": "uv",
+      "args": ["run", "--no-project", "--directory", "/path/to/niu-assistant", "python", "-m", "niu_assistant.server"]
+    }
+  }
+}
+```
 
 ### Test
 
