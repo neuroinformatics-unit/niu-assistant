@@ -1,8 +1,18 @@
 {
   "mcpServers": {
     "niu": {
-      "command": "uvx",
-      "args": ["--from", "${CLAUDE_PLUGIN_ROOT}", "niu-assistant"]
+      "command": "uv",
+      "args": [
+        "run",
+        "--no-project",
+        "--python",
+        ">=3.11",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "python",
+        "-m",
+        "niu_assistant.server"
+      ]
     }
   }
 }
